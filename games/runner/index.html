@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0;">
+<canvas id="c"></canvas>
+
+<script>
+let c = document.getElementById("c");
+let ctx = c.getContext("2d");
+
+c.width = window.innerWidth;
+c.height = window.innerHeight;
+
+let x = 0;
+
+function loop() {
+    ctx.clearRect(0,0,c.width,c.height);
+
+    ctx.fillStyle = "red";
+    ctx.fillRect(x,200,50,50);
+
+    x += 5;
+    if(x > c.width) x = 0;
+
+    requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
